@@ -100,3 +100,8 @@ footer.site p{max-width:52rem;color:#F3D9E0}
   ol.steps li{padding-left:3.9rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+.qr-share{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;background:linear-gradient(135deg,#fff,var(--blush));border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;box-shadow:var(--shadow-soft)}
+.qr-share img{display:block;width:min(180px,55vw);height:auto;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.5rem}
+.qr-share div{flex:1 1 260px}.qr-share h2{margin:.2rem 0 .5rem;font-size:clamp(1.5rem,3vw,2rem)}
+.qr-share p{color:#5B3A45;max-width:34rem}
+@media(max-width:620px){.qr-share{justify-content:center;text-align:center}.qr-share p{margin-inline:auto}}
