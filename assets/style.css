@@ -1,0 +1,27 @@
+:root{--cream:#FFF5F0;--rasp:#C25E7A;--wine:#6E2440;--ink:#3A1420;--card:#fff;--line:#E8CBD3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;font-size:18px}
+a{color:var(--wine)}a:focus-visible,summary:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+header.site{border-bottom:1px solid var(--line);background:var(--cream)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;padding:1rem 0}
+.brand{font-size:1.45rem;font-weight:bold;color:var(--wine);text-decoration:none;margin-right:auto}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--wine);color:#fff!important;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:bold}
+.btn.alt{background:#fff;color:var(--wine)!important;border:2px solid var(--wine)}
+main{padding:2.5rem 0 3.5rem}
+.hero{padding:2rem 0 1rem}.eyebrow{color:var(--wine);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-weight:bold}
+h1{color:var(--wine);font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.12;margin:.4rem 0 1rem}
+h2{color:var(--wine);font-size:1.7rem;line-height:1.25;margin:2.4rem 0 .7rem}
+h3{color:var(--wine);margin:1.4rem 0 .4rem}
+.lede{font-size:1.25rem;max-width:42rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.card h3{margin-top:0}.price{font-size:2rem;color:var(--wine);font-weight:bold}
+ol.steps li{margin:.7rem 0}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:.7rem 0}
+summary{cursor:pointer;font-weight:bold;color:var(--wine)}
+.note{background:#fff;border-left:5px solid var(--rasp);padding:1rem 1.2rem;border-radius:8px}
+footer.site{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.95rem}
+footer.site nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:1rem}
+@media(max-width:560px){body{font-size:17px}.nav{gap:.3rem .9rem}}
