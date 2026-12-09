@@ -21,7 +21,9 @@
 
 ## Pricing
 
-- Family Premium $19.99/month; Family Complete $29.99/month (adds the AI evening digest).
+- Family Premium $19.99/month: reminder loop; missed-check-in escalation alerts; appointment journey; shared care checklist; voice input with an off switch.
+- Family Complete $29.99/month: all Family Premium features plus the AI evening digest (Complete only).
+- Plans are by capability, never by headcount.
 - First month on us with a card on file; first charge at the start of month two only if the family stays.
 
 ## Contact
