@@ -1,11 +1,15 @@
 # Jemvala Care
 
-> Jemvala Care is being built for families caring for an aging parent at home — so nobody has to carry their parent alone. The whole family shares the caring, wherever they live: adult children nearby, siblings in other cities, spouses and partners, paid aides and helpers.
+> Jemvala Care is being built for families caring for an aging parent at home — so nobody has to carry their parent alone. The whole family shares the caring, wherever they live: adult children nearby, siblings in other cities, spouses and partners, paid aides and helpers. Patent pending.
 
 ## Pages
 
 - [Jemvala Care](https://jemvalacare.com/): Nobody should have to carry a parent alone.
-- [Join the Waitlist](https://jemvalacare.com/waitlist): Add your name and email to be among the first families invited when Jemvala Care opens.
+- [How it works](https://jemvalacare.com/how-it-works/): Invite your circle, share a daily log and checklist, hand over notes, notice a missed check-in.
+- [For families](https://jemvalacare.com/families/): For adult children, siblings near and far, spouses, and helpers.
+- [Safety and privacy](https://jemvalacare.com/safety/): No sale of data, no advertisers, consent first, plain limits.
+- [FAQ](https://jemvalacare.com/faq/): When it opens, what it does, pricing, privacy.
+- [Join the Waitlist](https://jemvalacare.com/waitlist/): Add your name and email to be among the first families invited when Jemvala Care opens.
 
 ## What Jemvala Care is
 
@@ -13,9 +17,15 @@
 - Built around three simple ideas: share the load without arguing, stay connected without calling every day, and peace of mind for the whole family.
 - Built with families, for families — a family's life stays its family's, and nothing about a parent is ever sold or shared with advertisers.
 - Not a medical service, and never medical advice. Care decisions belong to the family and their clinicians.
+- Not open yet: preparing for a small first group of families in New York, New Jersey, and Connecticut. Waitlist invitations go out in small groups.
+
+## Pricing
+
+- Family Premium $19.99/month; Family Complete $29.99/month (adds the AI evening digest).
+- First month on us with a card on file; first charge at the start of month two only if the family stays.
 
 ## Contact
 
 - Email: hello@jemvalacare.com
 - Website: https://jemvalacare.com/
-- Waitlist: https://jemvalacare.com/waitlist
+- Waitlist: https://jemvalacare.com/waitlist/

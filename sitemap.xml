@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jemvalacare.com/</loc></url>
-  <url><loc>https://jemvalacare.com/waitlist</loc></url>
-  <url><loc>https://jemvalacare.com/changelog</loc></url>
+  <url><loc>https://jemvalacare.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/how-it-works/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/families/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/safety/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/faq/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/waitlist/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jemvalacare.com/changelog</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
