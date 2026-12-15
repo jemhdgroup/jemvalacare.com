@@ -17,7 +17,7 @@
 - Built around three simple ideas: share the load without arguing, stay connected without calling every day, and peace of mind for the whole family.
 - Built for caregiving families — a family's life stays its family's, and nothing about a parent is ever sold or shared with advertisers.
 - Jemvala Care is not a medical or emergency service and never gives medical advice. In an emergency, call 911. Care decisions belong to the family and their clinicians.
-- Beta is not open yet. Waitlist invitations go out in small groups; now accepting waitlist signups from families across the US. Waitlist invitations go out in small groups.
+- Beta is not open yet. Waitlist invitations go out in small groups; now accepting waitlist signups from families across the US.
 
 ## Pricing (planned beta pricing)
 
