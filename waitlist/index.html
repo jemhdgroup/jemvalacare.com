@@ -307,16 +307,15 @@ html { scroll-behavior: auto; }
                 Jemvala Care is a new app being built for caregiving families who look after a parent,
                 grandparent, or loved one at home. If there are siblings, everyone is in it
                 together — the care doesn't fall on just one of you. Beta is not open yet. Waitlist invitations go out in small groups
-                Join the waitlist: we are preparing our first families in New York, New Jersey, and Connecticut, with additional areas to follow. Joining the waitlist is not signing up — it does not create an account, start a free month, or charge you anything. Subscriptions have not started yet, and no payment is taken to join the waitlist.
+                Join the waitlist: open to families across the United States. Beta invitations go out in small groups. Joining the waitlist is not signing up — it does not create an account, start a free month, or charge you anything. Subscriptions have not started yet, and no payment is taken to join the waitlist.
               </p>
 
               <div class="signup" id="join">
                 <h2>Join the waitlist</h2>
                 <p class="sub">Add your name and email, and we'll write to you when your invitation is ready.</p>
-                <!-- Online waitlist form: set data-endpoint to the app database endpoint when it is ready. Until then this form does not submit online; it prepares an email fallback and shows a confirmation message. Do not put private keys here. --><form id="waitlist-form" novalidate data-endpoint="REPLACE_WITH_WAITLIST_ENDPOINT" data-method="POST">
+                <!-- Supabase insert-only waitlist. Anon key only, never service key. --><form id="waitlist-form" novalidate data-endpoint="https://khampmqsytyuxmlwglrt.supabase.co/rest/v1/waitlist_signups" data-anon-key="sb_publishable_txA9dZgQoqFCFDcCMsHayg_rEi2dCQk" data-method="POST">
                   <div class="field">
-                    <label for="f-name">Your name</label>
-                    <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor" required />
+                    <label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required /><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" required />
                   </div>
                   <div class="field">
                     <label for="f-email">Email address</label>
@@ -334,10 +333,12 @@ html { scroll-behavior: auto; }
                       <option>I support families professionally</option>
                     </select>
                   </div>
-                  <button class="btn" type="submit">Join the waitlist</button>
+                  <div class="field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required /></div>
+<div class="field"><label><input type="checkbox" id="f-consent" required /> I agree to be contacted about Jemvala Care and accept the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</label></div>
+<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+<button class="btn" type="submit">Join the waitlist</button>
                   <p class="fineprint">
-                    Joining opens your email app with your details addressed to us at
-                    hello@jemvalacare.com — just press send there, and you're on the list.
+                    Submit here and you are on the list — confirmation shows on this page.
                     Prefer to write yourself? Email us at
                     <a href="mailto:hello@jemvalacare.com?subject=Jemvala%20Care%20waitlist">hello@jemvalacare.com</a>.
                   </p>
@@ -462,13 +463,13 @@ html { scroll-behavior: auto; }
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          var name = document.getElementById('f-name').value.trim();
+          var name=document.getElementById('f-first').value.trim();
           var email = document.getElementById('f-email').value.trim();
           var who = document.getElementById('f-who').value;
 
           if (!name) {
             showStatus('One more thing —', 'Please add your name so we know who to write to.');
-            document.getElementById('f-name').focus();
+            document.getElementById('f-first').focus();
             return;
           }
           if (!email || email.indexOf('@') < 1 || email.indexOf('.') < 0) {
@@ -477,26 +478,10 @@ html { scroll-behavior: auto; }
             return;
           }
 
-          var lines = [
-            'Hello Jemvala Care team,',
-            '',
-            'Please add me to the Jemvala Care waitlist.',
-            '',
-            'Name: ' + name,
-            'Email: ' + email
-          ];
-          if (who) lines.push('I am caring for: ' + who);
-          lines.push('', 'Thank you.');
-
-          var mailto = 'mailto:hello@jemvalacare.com'
-            + '?subject=' + encodeURIComponent('Jemvala Care waitlist — ' + name)
-            + '&body=' + encodeURIComponent(lines.join('\n'));
-
-          showStatus(
-            'Almost there, ' + name.split(' ')[0] + ' —',
-            'Your email app should now open with your waitlist message ready. Press send there and you are on the list. If nothing opened, write to us directly at hello@jemvalacare.com.'
-          );
-          window.location.href = mailto;
+          if(document.getElementById('f-company').value){showStatus('Thank you —','You are on the list.');return;}
+          var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website'};
+          if(!payload.last_name||!payload.zip||!payload.consent){showStatus('One more thing —','Please complete all fields and consent.');return;}
+          fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':form.dataset.anonKey,'Authorization':'Bearer '+form.dataset.anonKey,'Prefer':'return=minimal'},body:JSON.stringify(payload)}).then(function(r){if(r.ok||r.status===409){showStatus('You are on the list —','Thank you. Beta invitations go out in small groups across the United States.');form.reset();}else{showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');}}).catch(function(){showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');});
         });
       })();
     </script>
