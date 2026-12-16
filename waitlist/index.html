@@ -110,6 +110,8 @@ max-width: 520px;
 .signup h2 { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
 .signup .sub { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
 .field { margin-bottom: 14px; }
+        .field label.consent-label {           display: flex;           align-items: flex-start;           gap: 10px;           cursor: pointer;           line-height: 1.45;         }
+        .field input[type="checkbox"] {           width: 20px;           height: 20px;           min-height: 20px;           flex: 0 0 20px;           margin: 2px 0 0;           padding: 0;           appearance: auto;           -webkit-appearance: checkbox;           accent-color: var(--berry);           background: none;           border: 0;           border-radius: 0;           cursor: pointer;         }
 .field label {
 display: block;
 font-size: 14px;
@@ -334,8 +336,8 @@ html { scroll-behavior: auto; }
                     </select>
                   </div>
                   <div class="field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required /></div>
-<div class="field"><label><input type="checkbox" id="f-consent" required /> I agree to be contacted about Jemvala Care and accept the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</label></div>
-<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+<div class="field"><label class="consent-label"><input type="checkbox" id="f-consent" required /> <span>I agree to be contacted about Jemvala Care and accept the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</span></label></div>
+<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
 <button class="btn" type="submit">Join the waitlist</button>
                   <p class="fineprint">
                     Submit here and you are on the list — confirmation shows on this page.
