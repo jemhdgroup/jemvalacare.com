@@ -1,6 +1,6 @@
 # Jemvala Care
 
-> Jemvala Care is being built for caregiving families caring for an aging parent at home — so nobody has to carry their parent alone. The whole family shares the caring, wherever they live: adult children nearby, siblings in other cities, spouses and partners, paid aides and helpers. Patent pending.
+> Jemvala Care is being built for caregiving families caring for an aging parent at home — so nobody has to carry their parent alone. The whole family shares the caring, wherever they live: adult children nearby, siblings in other cities, spouses and partners, paid aides and helpers. Made by JEMHD.
 
 ## Pages
 
@@ -17,17 +17,17 @@
 - Built around three simple ideas: share the load without arguing, stay connected without calling every day, and peace of mind for the whole family.
 - Built for caregiving families — a family's life stays its family's, and nothing about a parent is ever sold or shared with advertisers.
 - Jemvala Care is not a medical or emergency service and never gives medical advice. In an emergency, call 911. Care decisions belong to the family and their clinicians.
-- Beta is not open yet. Waitlist invitations go out in small groups; now accepting waitlist signups from families across the US.
+- Join the waitlist: we are preparing our first families in New York, New Jersey, and Connecticut, with additional areas to follow. Joining the waitlist is not signing up; subscriptions have not started yet, and no payment is taken to join the waitlist.
 
 ## Pricing (planned beta pricing)
 
 - Family Premium $19.99/month: reminder loop; shared daily log and Today timeline; daily care checklist; medication log with given/skipped reasons; medication photo check (beta; family verdict, app never identifies a medication); appointment journey and calendar file (.ics); handover notes and voice notes (beta); missed-check-in alerts and in-app escalation; voice input with an off switch (beta); Emergency Card and emergency contacts (information card); coverage board; care-load mirror; visit tracking (clock in/out); doctor-visit packet; refill packet; appointment photo attachments; export family record; delete-on-exit; unlimited family members.
 - Family Complete $29.99/month: everything in Family Premium plus AI evening digest (beta) (Complete only), Sunday recap (beta), Morning Brief (beta), and Month in Care recap (beta).
 - Plans are by capability, never by headcount.
-- At beta launch: first month free with card on file. Cancel before month two to avoid first charge.
+- Family Complete is the most complete plan. When subscriptions open, the first month is free with a card on file; after the free month, the card on file will be automatically charged the monthly price shown unless you cancel before the free month ends. Cancel anytime to stop future charges.
 
 ## Contact
 
 - Email: hello@jemvalacare.com
 - Website: https://jemvalacare.com/
-- Waitlist: https://jemvalacare.com/waitlist/
+- Waitlist: https://jemvalacare.com/waitlist/ - Contact: https://jemvalacare.com/contact/ (JEMHD replies within 2 business days; email is not monitored for emergencies) - Guides: https://jemvalacare.com/guides/siblings-share-care/ , https://jemvalacare.com/guides/organize-medications-appointments/ , https://jemvalacare.com/guides/siblings-different-cities/
