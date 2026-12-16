@@ -480,7 +480,7 @@ html { scroll-behavior: auto; }
 
           if(document.getElementById('f-company').value){showStatus('Thank you —','You are on the list.');return;}
           var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website'};
-          if(!payload.last_name||!payload.zip||!payload.consent){showStatus('One more thing —','Please complete all fields and consent.');return;}
+          if(!payload.last_name||!payload.zip||!payload.consent_waitlist){showStatus('One more thing —','Please complete all fields and consent.');return;}
           fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':form.dataset.anonKey,'Authorization':'Bearer '+form.dataset.anonKey,'Prefer':'return=minimal'},body:JSON.stringify(payload)}).then(function(r){if(r.ok||r.status===409){showStatus('You are on the list —','Thank you. Beta invitations go out in small groups across the United States.');form.reset();}else{showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');}}).catch(function(){showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');});
         });
       })();
