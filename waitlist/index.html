@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Jemvala Care helps families coordinate care for the elder they love. Join the waitlist and we'll email you when your invitation is ready." />
     <link rel="icon" href="data:," />
-    <title>Jemvala Care — Join the Waitlist</title>
-<meta property="og:title" content="Jemvala Care — Join the Waitlist">
+    <meta name="keywords" content="family caregiver support waitlist, caring for an aging parent at home, daily check-in for a parent, medication reminders, siblings sharing caregiving, New York New Jersey Connecticut"><title>Jemvala Care — Join the Waitlist</title>
+<title>Jemvala Care — Join the Waitlist</title><meta property="og:title" content="Jemvala Care — Join the Waitlist">
 <meta property="og:description" content="Jemvala Care is a new app being built for caregiving families who look after a parent, grandparent, or loved one at home. Join the waitlist to be among the first invited.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jemvalacare.com/waitlist">
@@ -313,7 +313,7 @@ html { scroll-behavior: auto; }
               <div class="signup" id="join">
                 <h2>Join the waitlist</h2>
                 <p class="sub">Add your name and email, and we'll write to you when your invitation is ready.</p>
-                <form id="waitlist-form" novalidate>
+                <!-- Online waitlist form: set data-endpoint to the app database endpoint when it is ready. Until then this form does not submit online; it prepares an email fallback and shows a confirmation message. Do not put private keys here. --><form id="waitlist-form" novalidate data-endpoint="REPLACE_WITH_WAITLIST_ENDPOINT" data-method="POST">
                   <div class="field">
                     <label for="f-name">Your name</label>
                     <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor" required />
