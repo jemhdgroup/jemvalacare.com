@@ -459,7 +459,7 @@ html { scroll-behavior: auto; }
           var p = document.createElement('p');
           p.textContent = body;
           status.appendChild(strong);
-          status.appendChild(p);
+          status.appendChild(p); if(title.toLowerCase().indexOf('waitlist')>-1){var rh=document.createElement('h3');rh.textContent="You're on the waitlist";status.appendChild(rh);var rb=document.createElement('p');rb.textContent='Care is easier when siblings share it. Share Jemvala Care with a sibling or friend who is helping care for a parent — the nationwide waitlist is open, and beta invitations go out in small groups.';status.appendChild(rb);var rq=document.createElement('p');rq.textContent='I just joined the Jemvala Care waitlist — a calmer way for families to coordinate care for an aging parent, together. Join the nationwide waitlist at jemvalacare.com';status.appendChild(rq);var ra=document.createElement('a');ra.href='mailto:?subject='+encodeURIComponent('Join me on the Jemvala Care waitlist')+'&body='+encodeURIComponent(rq.textContent);ra.textContent='Share with a sibling or friend';ra.className='btn';status.appendChild(ra);}
           status.classList.add('show');
         }
 
