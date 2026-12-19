@@ -294,10 +294,27 @@ section.block { padding-top: 44px; }
 html { scroll-behavior: auto; }
 .btn:active { transform: none; }
 }
+
+/* a11y Dec19 v2: skip-link, focus, targets, 200% text, RTL */
+.skip-link{position:absolute;inset-inline-start:16px;top:-100px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{top:16px;width:auto;height:auto;min-height:44px;display:inline-flex;align-items:center;overflow:visible;clip-path:none;white-space:normal;z-index:999;background:#6e2440;color:#fff;padding:12px 16px;border-radius:12px;outline:3px solid #fff;outline-offset:2px}
+:focus-visible{outline:3px solid #8c2f4d;outline-offset:2px;position:relative;z-index:1}
+main,h1,h2,h3,[id]{scroll-margin-top:24px}
+footer a,nav a,header a,.fineprint a{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+.btn,button,summary,input,select,textarea{min-height:44px}
+label.consent-label{min-height:44px}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.table-scroll:focus-visible{outline:3px solid #8c2f4d;outline-offset:-3px}
+img,video{max-width:100%;height:auto}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+@media (max-width:480px){.wrap{padding-inline:16px}}
 </style>
-  </head>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
   <body>
-    <main>
+<a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main" tabindex="-1">
       <!-- Hero + signup -->
       <div class="hero">
         <div class="wrap">
@@ -315,7 +332,7 @@ html { scroll-behavior: auto; }
               <div class="signup" id="join">
                 <h2>Add your name</h2>
                 <p class="sub">What we collect: your name, email address, and ZIP code (so we can check state availability), who you are caring for / your relationship to them (optional), and your consent via the checkbox below. We'll write to you when your invitation is ready. After you join: confirmation on this page + email, invitations in small groups, state confirmed at invitation — no guaranteed date.</p>
-                <!-- Supabase insert-only waitlist. Anon key only, never service key. --><form id="waitlist-form" novalidate data-endpoint="https://khampmqsytyuxmlwglrt.supabase.co/rest/v1/waitlist_signups" data-anon-key="sb_publishable_txA9dZgQoqFCFDcCMsHayg_rEi2dCQk" data-method="POST">
+                <!-- Supabase insert-only waitlist. Anon key only, never service key. --><form id="waitlist-form" novalidate data-endpoint="https://khampmqsytyuxmlwglrt.supabase.co/functions/v1/waitlist-submit" data-anon-key="sb_publishable_txA9dZgQoqFCFDcCMsHayg_rEi2dCQk" data-method="POST">
                   <div class="field">
                     <label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required /><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" required />
                   </div>
@@ -338,6 +355,7 @@ html { scroll-behavior: auto; }
                   <div class="field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required /></div>
 <div class="field"><label class="consent-label"><input type="checkbox" id="f-consent" required /> <span>I agree to be contacted about Jemvala Care and acknowledge that I have read and accept the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Service</a>.</span></label></div>
 <input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+<div class="field"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG3zFrmyxLivqiFZ" data-theme="auto" data-action="waitlist"></div><p class="fineprint">Protected by Cloudflare Turnstile. If the check does not load, email <a href="mailto:hello@jemvalacare.com">hello@jemvalacare.com</a>.</p></div>
 <button class="btn" type="submit">Join the waitlist</button>
                   <p class="fineprint">
                     Submit here and you are on the list — confirmation shows on this page.
@@ -481,9 +499,9 @@ html { scroll-behavior: auto; }
           }
 
           if(document.getElementById('f-company').value){showStatus('Thank you —','You are on the list.');return;}
-          var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website'};
+          var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website',company:document.getElementById('f-company').value,turnstile_token:(document.querySelector('[name="cf-turnstile-response"]')||{}).value||''};
           if(!payload.last_name||!payload.zip||!payload.consent_waitlist){showStatus('One more thing —','Please complete all fields and consent.');return;}
-          fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':form.dataset.anonKey,'Authorization':'Bearer '+form.dataset.anonKey,'Prefer':'return=minimal'},body:JSON.stringify(payload)}).then(function(r){if(r.ok||r.status===409){showStatus('You are on the list —','Thank you. Beta invitations go out in small groups across the United States.');form.reset();}else{showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');}}).catch(function(){showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');});
+          if(!payload.turnstile_token){showStatus('One more thing —','Please complete the security check and try again.');return;} fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':form.dataset.anonKey,'Authorization':'Bearer '+form.dataset.anonKey,'Prefer':'return=minimal'},body:JSON.stringify(payload)}).then(function(r){if(r.ok||r.status===409){showStatus('You are on the list —','Thank you. Beta invitations go out in small groups across the United States.');form.reset(); if(window.turnstile)turnstile.reset();}else{showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');}}).catch(function(){showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');});
         });
       })();
     </script>

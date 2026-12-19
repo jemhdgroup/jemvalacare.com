@@ -15,10 +15,26 @@
   p { margin: 4px 0 0; }
   footer { margin-top: 48px; border-top: 1px solid #C25E7A; padding-top: 16px; font-size: 0.9rem; }
   a { color: #6E2440; }
+
+/* a11y Dec19 v2: skip-link, focus, targets, 200% text, RTL */
+.skip-link{position:absolute;inset-inline-start:16px;top:-100px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{top:16px;width:auto;height:auto;min-height:44px;display:inline-flex;align-items:center;overflow:visible;clip-path:none;white-space:normal;z-index:999;background:#6e2440;color:#fff;padding:12px 16px;border-radius:12px;outline:3px solid #fff;outline-offset:2px}
+:focus-visible{outline:3px solid #8c2f4d;outline-offset:2px;position:relative;z-index:1}
+main,h1,h2,h3,[id]{scroll-margin-top:24px}
+footer a,nav a,header a,.fineprint a{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+.btn,button,summary,input,select,textarea{min-height:44px}
+label.consent-label{min-height:44px}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.table-scroll:focus-visible{outline:3px solid #8c2f4d;outline-offset:-3px}
+img,video{max-width:100%;height:auto}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+@media (max-width:480px){.wrap{padding-inline:16px}}
 </style>
 <link rel="canonical" href="https://jemvalacare.com/changelog"> <meta property="og:title" content="Changelog — Jemvala Care"> <meta property="og:description" content="What has changed on jemvalacare.com, with real dates."> <meta property="og:type" content="website"> <meta property="og:url" content="https://jemvalacare.com/changelog"> <meta property="og:site_name" content="Jemvala Care"> <meta property="og:image" content="https://jemvalacare.com/images/jemvala-care-card.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Changelog — Jemvala Care"> <meta name="twitter:description" content="What has changed on jemvalacare.com, with real dates."> <meta name="twitter:image" content="https://jemvalacare.com/images/jemvala-care-card.jpg"> <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog — Jemvala Care","url":"https://jemvalacare.com/changelog","description":"What has changed on jemvalacare.com, with real dates.","isPartOf":{"@type":"WebSite","name":"Jemvala Care","url":"https://jemvalacare.com/"}}</script> </head>
 <body>
-<main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
   <h1>Changelog</h1>
   <p class="sub">What has changed on jemvalacare.com, with real dates.</p>
 
