@@ -12,7 +12,31 @@
     '<button class="sticky-cta__dismiss" type="button" aria-label="Dismiss waitlist bar">&times;</button>';
   function add() {
     document.body.appendChild(bar);
-    document.body.classList.add('has-sticky-cta');
+    // Reveal only after the first screen: once the hero CTA has scrolled
+    // out of view (fallback: 80% of viewport height scrolled).
+    function reveal() {
+      bar.classList.add('is-visible');
+      document.body.classList.add('has-sticky-cta');
+    }
+    var heroCta = document.querySelector('.jv-hero-join');
+    if (heroCta && 'IntersectionObserver' in window) {
+      var seen = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) seen = true;
+          else if (seen && e.boundingClientRect.top < 0) { reveal(); io.disconnect(); }
+        });
+      }, { threshold: 0 });
+      io.observe(heroCta);
+    } else {
+      var onScroll = function () {
+        if (window.scrollY > window.innerHeight * 0.8) {
+          reveal(); window.removeEventListener('scroll', onScroll);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
     bar.querySelector('button').addEventListener('click', function () {
       try { window.sessionStorage.setItem('jemvala-sticky-cta-dismissed', '1'); } catch (e) {}
       bar.remove();
