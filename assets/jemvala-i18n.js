@@ -15,17 +15,17 @@ EXTRA.pcm={"hero": "One shared day, for 39 languages — every member of your fa
 
 (function(){
  const NAMES={en:'English',es:'Español','zh-Hans':'简体中文',yue:'粵語','zh-Hant':'繁體中文',ru:'Русский',ht:'Kreyòl',yi:'ייִדיש',ar:'العربية',he:'עברית',fr:'Français',de:'Deutsch',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',uk:'Українська',el:'Ελληνικά',tr:'Türkçe',fa:'فارسی',ur:'اردو',hi:'हिन्दी',bn:'বাংলা',pa:'ਪੰਜਾਬੀ',ta:'தமிழ்',te:'తెలుగు',ja:'日本語',ko:'한국어',vi:'Tiếng Việt',th:'ไทย',id:'Bahasa Indonesia',tl:'Tagalog',am:'አማርኛ',sw:'Kiswahili',ro:'Română',yo:'Yorùbá',ig:'Igbo',ha:'Hausa',pcm:'Naijá (Nigerian Pidgin)'};
- const codes=Object.keys(NAMES);
+ const codes=Object.keys(NAMES);const RTL=['he','ar','fa','ur','yi'];
  const style=document.createElement('style');style.textContent='.jv-lang{position:sticky;top:0;z-index:999;background:#fff8f1;border-bottom:1px solid #e5d5c5;padding:10px 5vw;font-family:system-ui}.jv-lang select{min-height:44px;font-size:16px}.jv-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.jv-chips button{min-height:36px;border:1px solid #c9a;border-radius:999px;background:#fff;padding:4px 10px;cursor:pointer}.jv-section{padding:32px 5vw;background:#fff8f1}.jv-section select{display:block;margin:6px 0 14px;min-height:44px;max-width:100%}';document.head.appendChild(style);
  const bar=document.createElement('div');bar.className='jv-lang';bar.innerHTML='<label>🌐 <select id="jvLang" aria-label="Preferred language"></select></label><div class="jv-chips"></div>';
  const sec=document.createElement('section');sec.className='jv-section';sec.id='every-language';
  sec.innerHTML='<h2 data-jv="hero"></h2><p data-jv="sub"></p><h3 data-jv="feature"></h3><p data-jv="featureBody"></p><p><strong data-jv="pricing"></strong></p><h3 data-jv="faq1q"></h3><p data-jv="faq1a"></p><h3 data-jv="faq2q"></h3><p data-jv="faq2a"></p><label><span data-jv="familyLang"></span><select name="family_preferred_language" form="waitlist-form"></select></label><label><span data-jv="parentLang"></span><select name="parent_preferred_language" form="waitlist-form"></select></label><p data-jv="helper"></p><p data-jv="draftBanner"></p>';
  const sel=bar.querySelector('#jvLang'),chips=bar.querySelector('.jv-chips');
  codes.forEach(c=>{let o=new Option(NAMES[c],c);sel.add(o);let b=document.createElement('button');b.type='button';b.textContent=NAMES[c];b.onclick=()=>apply(c);chips.appendChild(b);sec.querySelectorAll('select').forEach(x=>x.add(new Option(NAMES[c],c)))});
- function dict(c){return Object.assign({},D[c]||{},EXTRA[c]||{})}
- function apply(c){if(c&&!NAMES[c])c=c.split('-')[0];if(!NAMES[c])c='en';localStorage.setItem('jemvala-lang',c);document.documentElement.lang=c;document.documentElement.dir=RTL.includes(c)?'rtl':'ltr';sel.value=c;let d=dict(c);sec.querySelectorAll('[data-jv]').forEach(e=>{let k=e.dataset.jv;e.textContent=d[k]||dict('en')[k]||''});let u=new URL(location);u.searchParams.set('lang',c);history.replaceState(null,'',u)}
+ function dict(c){let d=Object.assign({},D[c]||{},EXTRA[c]||{});if(!d.familyLang)d.familyLang=d.waitFamily;if(!d.parentLang)d.parentLang=d.waitParent;if(!d.sub)d.sub=d.tagline;if(!d.featureBody)d.featureBody=d.positioningLine;return d}
+ function apply(c){if(c&&!NAMES[c])c=c.split('-')[0];if(!NAMES[c])c='en';try{localStorage.setItem('jemvala-lang',c)}catch(e){}document.documentElement.lang=c;document.documentElement.dir=RTL.includes(c)?'rtl':'ltr';sel.value=c;let d=dict(c);sec.querySelectorAll('[data-jv]').forEach(e=>{let k=e.dataset.jv;e.textContent=d[k]||dict('en')[k]||''});let u=new URL(location);u.searchParams.set('lang',c);try{history.replaceState(null,'',u)}catch(e){}}
  sel.onchange=()=>apply(sel.value);
  document.body.prepend(bar);
  let main=document.querySelector('main')||document.body;main.appendChild(sec);
- apply(new URLSearchParams(location.search).get('lang')||localStorage.getItem('jemvala-lang')||navigator.language||'en');
+ apply(new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('jemvala-lang')}catch(e){return null}})()||navigator.language||'en');
 })();
