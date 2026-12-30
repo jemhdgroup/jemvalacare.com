@@ -500,11 +500,11 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
           }
 
           if(document.getElementById('f-company').value){showStatus('Thank you —','You are on the list.');return;}
-          var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website',company:document.getElementById('f-company').value,turnstile_token:(document.querySelector('[name="cf-turnstile-response"]')||{}).value||''};
+          var payload={first_name:name,last_name:document.getElementById('f-last').value.trim(),email:email,zip:document.getElementById('f-zip').value.trim(),relationship:who,consent_waitlist:document.getElementById('f-consent').checked,source:'website',company:document.getElementById('f-company').value,turnstile_token:(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'',family_preferred_language:(document.querySelector('[name="family_preferred_language"]')||document.getElementById('family_preferred_language')||{}).value||'',parent_preferred_language:(document.querySelector('[name="parent_preferred_language"]')||document.getElementById('parent_preferred_language')||{}).value||''};
           if(!payload.last_name||!payload.zip||!payload.consent_waitlist){showStatus('One more thing —','Please complete all fields and consent.');return;}
           if(!payload.turnstile_token){showStatus('One more thing —','Please complete the security check and try again.');return;} fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':form.dataset.anonKey,'Authorization':'Bearer '+form.dataset.anonKey,'Prefer':'return=minimal'},body:JSON.stringify(payload)}).then(function(r){if(r.ok||r.status===409){showStatus('You are on the list —','Thank you. Beta invitations go out in small groups across the United States.');form.reset(); if(window.turnstile)turnstile.reset();}else{showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');}}).catch(function(){showStatus('Something went wrong —','Please email hello@jemvalacare.com and we will add you.');});
         });
       })();
     </script>
-  </body>
+  <script src="/assets/jemvala-i18n.js" defer></script></body>
 </html>
