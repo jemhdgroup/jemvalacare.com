@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sibling care-cost split calculator | Jemvala Care</title><meta name="description" content="Free sibling caregiving cost split calculator and printable one-page agreement. No account, nothing stored."><link rel="canonical" href="https://jemvalacare.com/">
+<style>
+:root{--wine:#5b1f2e;--cream:#fff8ee;--gold:#c49a3c;--ink:#2b2118;--muted:#6b5d4f;--card:#fff;--line:#e7d9c3}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:var(--wine);color:#fff;padding:28px 20px}header a{color:#f3d9a4}.wrap{max-width:920px;margin:auto;padding:24px 20px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:.2em 0}h2{color:var(--wine);margin-top:1.4em}.small{font-size:.82rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(91,31,46,.06)}
+label{display:block;font-weight:bold;margin:12px 0 4px}input,select{width:100%;padding:11px;border:1px solid #cbb894;border-radius:10px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}button,.btn{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}
+.btn.alt{background:#fff;color:var(--wine);border:2px solid var(--wine)}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#f7ecd7}
+.sheet{background:#fff;border:2px solid var(--wine);border-radius:8px;padding:24px;margin:24px 0}.line{border-bottom:1px solid #999;min-height:28px;margin:8px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted)}@media(max-width:640px){.cols{grid-template-columns:1fr}table{font-size:.92rem}}
+@media print{header,footer,.no-print{display:none}body{background:#fff}.wrap{max-width:none;padding:0}.card,.sheet{box-shadow:none;border:1px solid #999;break-inside:avoid}.pagebreak{break-before:page}}
+</style></head><body><header><div class="wrap" style="padding:0"><strong>Jemvala Care</strong> · Family caregiving coordination</div></header>
+<main class="wrap">
+<p class="small">Free family tool · No account · Nothing you type is stored or sent</p>
+<h1>Sibling care-cost split calculator</h1>
+<p>Pick a method out loud, see each sibling's share, then print a one-page agreement. Use broad capacity bands, never exact salaries.</p>
+<div class="card no-print"><h2>1. Monthly costs</h2><div class="grid">
+<div><label>Paid aide / home care ($)</label><input id="aide" type="number" min="0" value="1200"></div>
+<div><label>Groceries & supplies ($)</label><input id="groceries" type="number" min="0" value="400"></div>
+<div><label>Transport & fuel ($)</label><input id="transport" type="number" min="0" value="150"></div>
+<div><label>Pharmacy & copays ($)</label><input id="pharmacy" type="number" min="0" value="250"></div>
+<div><label>Other shared costs ($)</label><input id="other" type="number" min="0" value="0"></div>
+<div><label>Parent contribution ($)</label><input id="parent" type="number" min="0" value="500"></div></div>
+<h2>2. Method</h2><div class="grid"><div><label>Number of siblings</label><select id="count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label>Split method</label><select id="method"><option value="equal">Equal split</option><option value="proportional">Proportional by capacity band</option><option value="time">Time vs money</option></select></div>
+<div><label>Time credit ($/hands-on hour)</label><input id="rate" type="number" min="0" value="15"></div></div>
+<div id="siblings"></div><button onclick="calculate()">Calculate shares</button><button class="btn alt" onclick="window.print()">Print one-page agreement</button></div>
+<div class="card"><h2>Result</h2><p id="summary"></p><table><thead><tr><th>Sibling</th><th>Capacity band</th><th>Hands-on hrs/mo</th><th>Monthly share</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Planning estimate only, not financial, tax, legal, or benefits advice. Rules vary by state and situation; talk to a qualified professional before decisions affecting benefits or taxes.</p></div>
+<section class="sheet" id="agreement"><h2>One-page sibling care-cost agreement</h2>
+<p><strong>Method:</strong> <span id="aMethod"></span> · <strong>Family share after parent contribution:</strong> <span id="aTotal"></span>/month</p>
+<div id="aRows"></div><div class="cols"><div><p>Pay by day each month</p><div class="line"></div><p>One-off cost approval threshold ($)</p><div class="line"></div></div>
+<div><p>Review date (quarterly suggested)</p><div class="line"></div><p>Where receipts are kept</p><div class="line"></div></div></div>
+<p>Signatures (family agreement, not a legal contract):</p><div class="line"></div><div class="line"></div><div class="line"></div>
+<p class="small">Jemvala Care is building one shared family plan. Free nationwide waitlist; beta invitations in small groups; state availability confirmed at invitation. jemvalacare.com/waitlist</p></section>
+<div class="card"><h2>How the methods work</h2><p><strong>Equal:</strong> family share divided by siblings. <strong>Proportional:</strong> broad bands (lower = 1, middle = 2, higher = 3) set relative shares without disclosing salaries. <strong>Time vs money:</strong> hands-on hours earn a monthly credit at your chosen rate; credits are balanced across siblings so shares still add to the family total, with no share below $0.</p>
+<p>Read the full guide: <a href="https://jemvalacare.com/guides/splitting-caregiving-costs/">Splitting caregiving costs between siblings</a>.</p></div>
+</main><footer>Jemvala Care · <a href="https://jemvalacare.com/waitlist/">Join the nationwide waitlist</a><br><span class="small">Written with AI assistance.</span></footer>
+<script>
+const $=id=>document.getElementById(id);const money=n=>'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?=(\d)))/g,',');
+function renderSiblings(){const n=+$('count').value;let h='<h2>3. Siblings</h2><div class="grid">';
+for(let i=0;i<n;i++){h+=`<div class="card"><label>Name (optional)</label><input id="name${i}" value="Sibling ${i+1}">
+<label>Capacity band</label><select id="band${i}"><option value="1">Lower (1)</option><option value="2" ${i==1?'selected':''}>Middle (2)</option><option value="3" ${i==2?'selected':''}>Higher (3)</option></select>
+<label>Hands-on hours / month</label><input id="hours${i}" type="number" min="0" value="${i==0?40:5}"></div>`}
+$('siblings').innerHTML=h+'</div>';}
+function shares(total,weights){const s=weights.reduce((a,b)=>a+b,0)||1;return weights.map(w=>total*w/s)}
+function calculate(){const gross=['aide','groceries','transport','pharmacy','other'].reduce((a,id)=>a+(+$(id).value||0),0);
+const total=Math.max(0,gross-(+$('parent').value||0));const n=+$('count').value;const method=$('method').value;
+const bands=[...Array(n)].map((_,i)=>+$('band'+i).value);const hours=[...Array(n)].map((_,i)=>Math.max(0,+$('hours'+i).value||0));
+let result;
+if(method==='proportional')result=shares(total,bands);
+else if(method==='time'){const rate=Math.max(0,+$('rate').value||0);const credits=hours.map(h=>h*rate);const avg=credits.reduce((a,b)=>a+b,0)/n;
+result=credits.map(c=>total/n-c+avg); // balance credits, sum stays total
+for(let k=0;k<10;k++){let neg=result.reduce((a,v)=>a+Math.min(0,v),0);if(neg>=-0.001)break;result=result.map(v=>Math.max(0,v));
+let pos=result.reduce((a,v)=>a+v,0);if(pos>0)result=result.map(v=>v*total/pos);}}
+else result=shares(total,Array(n).fill(1));
+$('summary').textContent=`Total monthly costs ${money(gross)} minus parent contribution ${money(+$('parent').value||0)} = family share ${money(total)}.`;
+$('rows').innerHTML=result.map((v,i)=>`<tr><td>${$('name'+i).value||'Sibling '+(i+1)}</td><td>${bands[i]}</td><td>${hours[i]}</td><td><strong>${money(v)}</strong></td></tr>`).join('');
+$('aMethod').textContent=$('method').selectedOptions[0].text;$('aTotal').textContent=money(total);
+$('aRows').innerHTML=result.map((v,i)=>`<p>${$('name'+i).value||'Sibling '+(i+1)} pays <strong>${money(v)}</strong> per month.</p>`).join('');}
+$('count').addEventListener('change',()=>{renderSiblings();calculate()});
+document.addEventListener('input',calculate);renderSiblings();calculate();
+</script></body></html>
