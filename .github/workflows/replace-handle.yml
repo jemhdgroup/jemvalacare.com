@@ -1,0 +1,40 @@
+name: Replace Instagram handle
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore Instagram links with new handle
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess
+          changed=[]
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or '.git' in p.parts or p.suffix not in ('.html','.txt','.xml','.js','.json'):
+                  continue
+              r=subprocess.run(['git','show',f'7395543:{p.as_posix()}'],capture_output=True,text=True)
+              if r.returncode!=0 or 'instagram.com/jemvalacare' not in r.stdout:
+                  continue
+              n=r.stdout.replace('instagram.com/jemvalacare','instagram.com/jemvalacarre').replace('Instagram @jemvalacare','Instagram @jemvalacarre')
+              if p.read_text(encoding='utf-8',errors='ignore')!=n:
+                  p.write_text(n,encoding='utf-8')
+                  changed.append(p.as_posix())
+          print(changed)
+          print('files changed:',len(changed))
+          for p in pathlib.Path('.').rglob('*'):
+              if p.is_file() and '.git' not in p.parts and p.suffix in ('.html','.txt','.xml','.js','.json'):
+                  t=p.read_text(encoding='utf-8',errors='ignore')
+                  if 'instagram.com/jemvalacare' in t:
+                      print('OLD REMAINING',p)
+          PY
+          rm .github/workflows/replace-handle.yml
+          git config user.name "jemhdgroup"
+          git config user.email "jemhdgroup@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace Instagram handle with @jemvalacarre site-wide"
+          git push
